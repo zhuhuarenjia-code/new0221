@@ -1,0 +1,34 @@
+EngineRecoveryManager.saveSnapshot() Call Sites Audit
+====================================================
+
+1. app/src/main/java/com/jqlh/lee/app/viewmodel/StrategyViewModel.kt
+   Line: 1214
+   Trigger: Called via saveEngineSnapshot() during:
+            - Strategy instance activation (Trade Entry).
+            - Strategy stop (with or without closing positions).
+   Context: Production code managing the strategy lifecycle.
+
+2. app/src/debug/java/com/jqlh/lee/app/debug/DebugPositionInjector.kt
+   Line: 58
+   Trigger: Manual injection of a mock position via the Debug UI.
+   Context: Debug/Developer tool only.
+
+3. app/src/test/java/com/jqlh/lee/app/domain/engine/EngineRecoveryTest.kt
+   Line: 57
+   Trigger: Test setup to simulate a saved state before restoration.
+   Context: Unit test for EngineRecoveryManager.
+
+4. app/src/test/java/com/jqlh/lee/app/domain/engine/AtomicOrderingTest.kt
+   Lines: 36 (Override), 38 (Super call), 54 (Execution)
+   Trigger: Sequential persistence verification.
+   Context: Unit test ensuring journals are saved before snapshots.
+
+5. app/src/test/java/com/jqlh/lee/app/domain/engine/FinalRecoveryConsistencyTest.kt
+   Lines: 106, 166
+   Trigger: Checkpointing engine state during lifecycle simulation.
+   Context: Integration test for end-to-end recovery.
+
+Summary:
+- Production call sites outside tests: YES (StrategyViewModel.kt)
+- Debug call sites: YES (DebugPositionInjector.kt)
+- Test call sites: YES (Multiple)

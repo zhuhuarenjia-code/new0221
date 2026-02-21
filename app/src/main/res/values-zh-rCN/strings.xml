@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">金球量化交易</string>
+    <string name="real_mode_banner">REAL · 实盘交易</string>
+    <string name="mode_paper">模拟 (PAPER)</string>
+    <string name="mode_real">实盘 (REAL)</string>
+    <string name="strategy_title">金球量化交易 - Phase 7.3 销售级 UI</string>
+
+    <string name="label_api_key">API 密钥 (Key)</string>
+    <string name="label_secret_key">私钥 (Secret)</string>
+    <string name="label_passphrase">口令 (Passphrase)</string>
+    <string name="label_short_ema">短期 EMA</string>
+    <string name="label_long_ema">长期 EMA</string>
+
+    <string name="btn_save_credentials">保存 API 信息</string>
+    <string name="btn_toggle_mode">当前模式: %1$s</string>
+    <string name="btn_run_execution">启动受保护执行</string>
+
+    <string name="determinism_status">确定性状态: </string>
+    <string name="determinism_ok">✓ 确定性时钟源</string>
+    <string name="determinism_warn">⚠ 实时时钟源 (系统时钟)</string>
+    <string name="determinism_desc">系统当前处于实时模式。审计回放将使用隔离的确定性时钟。</string>
+    <string name="determinism_hint">提示：建议使用 PAPER 模式运行以记录完整审计快照。</string>
+
+    <string name="executing">正在处理中...</string>
+
+    <string name="timeline_title">执行时间线 (只读)</string>
+    <string name="btn_view_journals">查看审计流水</string>
+    <string name="audit_journal_title">审计流水 (证据链)</string>
+    <string name="attempt_history_title">尝试历史</string>
+
+    <string name="label_operation_type">操作类型: %1$s</string>
+    <string name="label_mode">模式: %1$s</string>
+    <string name="label_gate_decision">闸口判定: %1$s (来源: %2$s)</string>
+    <string name="label_audit_replays">审计回放记录 (证据):</string>
+    <string name="btn_replay">回放记录 (Replay)</string>
+    <string name="btn_audit_details">审计详情</string>
+
+    <string name="replay_not_allowed_executed">仅支持回放已执行成功的交易</string>
+    <string name="replay_not_allowed_no_snapshot">该记录未保存审计快照，无法回放</string>
+    <string name="replay_not_allowed_realtime">实时行情且未开启 PAPER 模式：未保留审计快照。</string>
+
+    <!-- REAL Confirmation -->
+    <string name="confirm_real_title">确认实盘下单</string>
+    <string name="confirm_real_warning">警告：此操作将直接在您的实盘账户执行，可能产生实际亏损！</string>
+    <string name="confirm_real_input_hint">请输入 REAL 以确认</string>
+    <string name="confirm_real_btn">确认实盘执行</string>
+    <string name="confirm_cancel_btn">取消</string>
+
+    <!-- Snapshot Details -->
+    <string name="detail_title">尝试审计详情</string>
+    <string name="label_id">流水号: %1$s</string>
+    <string name="label_replay_integrity">重放完整性 (Replay Integrity):</string>
+    <string name="integrity_logic">逻辑确定性: %1$s</string>
+    <string name="integrity_snapshot">审计快照完整度: %1$s</string>
+    <string name="integrity_ok">一致 ✓</string>
+    <string name="integrity_fail">存在偏离 ⚠</string>
+    <string name="integrity_full">完整 100%</string>
+    <string name="integrity_partial">部分记录</string>
+
+    <string name="label_lineage">溯源链 (Lineage Chain):</string>
+    <string name="lineage_root">└── [根尝试]</string>
+
+    <string name="label_historical_snapshot">历史闸口快照 (只读):</string>
+    <string name="label_snapshot_id">快照编号: %1$s</string>
+    <string name="label_snapshot_status">状态: %1$s</string>
+    <string name="status_frozen">已冻结 (只读)</string>
+    <string name="status_active">活动中</string>
+    <string name="label_evidence_source">证据来源: %1$s</string>
+    <string name="label_license_verify">授权验证: %1$s</string>
+    <string name="label_risk_verify">风控验证: %1$s</string>
+    <string name="label_human_verify">人工核准: %1$s</string>
+    <string name="label_core_decision">核心决策: %1$s</string>
+    <string name="label_gate_total">闸口综合判定: %1$s</string>
+    <string name="label_final_outcome">最终执行结局: %1$s</string>
+    <string name="label_suggestion">建议：%1$s</string>
+
+    <!-- Prefixes -->
+    <string name="prefix_user">[用户]</string>
+    <string name="prefix_system">[系统]</string>
+    <string name="prefix_replay">[重放]</string>
+
+    <!-- Labels for cards -->
+    <string name="label_non_replayable">不可回放</string>
+    <string name="label_replayable">可回放</string>
+    <string name="label_deterministic">确定性</string>
+    <string name="label_non_deterministic">非确定性</string>
+
+    <!-- New UI Strings -->
+    <string name="nav_real">实盘交易</string>
+    <string name="nav_paper">模拟实盘</string>
+    <string name="nav_backtest">数据回测</string>
+    <string name="nav_profile">个人中心</string>
+
+    <string name="label_select_strategy">选择策略</string>
+    <string name="label_select_pair">选择交易对</string>
+    <string name="label_period_15m">15m</string>
+    <string name="label_available_balance">可用余额</string>
+    <string name="label_trade_amount">单笔交易投入金额</string>
+    <string name="label_trading_mode_spot">现货</string>
+    <string name="label_trading_mode_futures">合约</string>
+    <string name="label_leverage">合约倍率</string>
+
+    <string name="btn_open_long">开多策略</string>
+    <string name="btn_open_short">开空策略</string>
+    <string name="label_strategy_running">策略运行中: %1$s %2$s</string>
+    <string name="btn_stop_strategy">停止策略</string>
+    <string name="menu_stop_keep">停止 (保持持仓)</string>
+    <string name="menu_stop_close">停止 (平仓)</string>
+
+    <string name="stat_total_trades">总交易数</string>
+    <string name="stat_win_rate">胜率</string>
+    <string name="stat_pnl">总盈亏</string>
+    <string name="stat_drawdown">最大回撤率</string>
+    <string name="stat_profit_factor">盈亏比</string>
+    <string name="stat_apy">年化收益率</string>
+    <string name="stat_max_win_streak">最大连续盈利</string>
+    <string name="stat_max_loss_streak">最大连续亏损</string>
+    <string name="unit_times">次</string>
+
+    <string name="log_title">交易日志</string>
+    <string name="log_header_time">时间</string>
+    <string name="log_header_side">方向</string>
+    <string name="log_header_price">价格</string>
+    <string name="log_header_pnl">盈亏</string>
+    <string name="log_header_status">状态</string>
+    <string name="log_status_filled">成交</string>
+    <string name="log_status_pending">挂单</string>
+
+    <string name="label_trial_countdown">试用时间倒计时: %1$s</string>
+    <string name="search_hint">搜索币种 (e.g. BTC)</string>
+    <string name="label_hot_assets">热门资产</string>
+    <string name="label_all_markets">全部市场</string>
+
+    <!-- UserFacingReason -->
+    <string name="reason_success_title">执行成功</string>
+    <string name="reason_success_desc">交易信号已通过所有安全闸口，执行器指令已成功发出。</string>
+    <string name="reason_success_hint">请在交易账户中查看最新成交情况。</string>
+
+    <string name="reason_awaiting_title">待人工核准</string>
+    <string name="reason_awaiting_desc">策略触发了高风险预警或实盘二次确认要求，需要人工介入判定。</string>
+    <string name="reason_awaiting_hint">请点击“确认”或“取消”以决定交易去向。</string>
+
+    <string name="reason_hard_deny_title">硬性安全拦截</string>
+    <string name="reason_hard_deny_desc">API 验证失败或软件授权已到期，系统强制锁定了所有实盘操作。</string>
+    <string name="reason_hard_deny_hint">请前往设置页面核对 API 信息或续费软件授权。</string>
+
+    <string name="reason_risk_deny_title">风控策略拦截</string>
+    <string name="reason_risk_deny_desc">该交易触碰了预设的风控红线（如最大仓位限制、价格异常偏离等）。</string>
+    <string name="reason_risk_deny_hint">建议调整策略风控参数或检查账户实时状态。</string>
+
+    <string name="reason_replay_no_snapshot_title">无法回放</string>
+    <string name="reason_replay_no_snapshot_desc">该交易在实时行情下执行且未开启 PAPER 模式，系统未保留完整的审计快照。</string>
+    <string name="reason_replay_no_snapshot_hint">建议使用 PAPER 模式运行以支持完整回放。</string>
+
+    <string name="reason_replay_ready_title">回放已就绪</string>
+    <string name="reason_replay_ready_desc">系统已找到该交易的原始审计快照，可以进入 1:1 确定性逻辑回放。</string>
+    <string name="reason_replay_ready_hint">点击回放按钮以验证当时逻辑判定的正确性。</string>
+
+    <string name="reason_env_restricted_title">执行环境受限</string>
+    <string name="reason_env_restricted_desc">审计回放功能需要高度精确的历史时钟，当前系统运行在实时模式下。</string>
+    <string name="reason_env_restricted_hint">回放执行时将自动切换到隔离的确定性时钟源。</string>
+
+    <string name="reason_unknown_title">执行状态未知</string>
+    <string name="reason_unknown_desc">系统记录了执行过程，但未能映射到具体的判定说明。</string>
+    <string name="reason_unknown_hint">请查看详细的技术日志以获取更多信息。</string>
+
+    <!-- GateAuditTranslator -->
+    <string name="gate_allow">允许执行 (ALLOW)</string>
+    <string name="gate_deny">拦截拒绝 (DENY)</string>
+    <string name="gate_skip">已跳过 (SKIP)</string>
+    <string name="gate_pending">等待判定 (PENDING)</string>
+
+    <string name="source_realtime">实时采集 (REALTIME)</string>
+    <string name="source_snapshot">回溯记录 (SNAPSHOT)</string>
+
+    <string name="outcome_success">执行成功</string>
+    <string name="outcome_hard_block">硬性拦截</string>
+    <string name="outcome_soft_block">风控拦截</string>
+    <string name="outcome_waiting">等待确认</string>
+    <string name="outcome_failed">执行异常</string>
+
+    <string name="type_user">用户发起</string>
+    <string name="type_replay">审计回放</string>
+    <string name="type_confirm">人工核准后执行</string>
+    <string name="type_backtest">策略回测</string>
+
+    <string name="human_required">等待核准</string>
+    <string name="human_consumed">核准通过</string>
+    <string name="human_skipped">无需核准 (自动通过)</string>
+</resources>

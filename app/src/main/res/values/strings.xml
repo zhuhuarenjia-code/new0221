@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JQLH Trading</string>
+    <string name="real_mode_banner">REAL · Real Trading</string>
+    <string name="mode_paper">PAPER</string>
+    <string name="mode_real">REAL</string>
+    <string name="strategy_title">JQLH Trading - Phase 7.3 Sales-Grade UI</string>
+
+    <string name="label_api_key">API Key</string>
+    <string name="label_secret_key">Secret Key</string>
+    <string name="label_passphrase">Passphrase</string>
+    <string name="label_short_ema">Short EMA</string>
+    <string name="label_long_ema">Long EMA</string>
+
+    <string name="btn_save_credentials">Save Credentials</string>
+    <string name="btn_toggle_mode">Mode: %1$s</string>
+    <string name="btn_run_execution">Run Guarded Execution</string>
+
+    <string name="determinism_status">Determinism: </string>
+    <string name="determinism_ok">✓ Deterministic Source</string>
+    <string name="determinism_warn">⚠ Real-time Source (System Clock)</string>
+    <string name="determinism_desc">System is in real-time mode. Audit replay will use isolated clocks.</string>
+    <string name="determinism_hint">Tip: Use PAPER mode for full audit records.</string>
+
+    <string name="executing">Processing...</string>
+
+    <string name="timeline_title">Execution Timeline (Read-only)</string>
+    <string name="btn_view_journals">View Journals</string>
+    <string name="audit_journal_title">Audit Journal (Evidence Chain)</string>
+    <string name="attempt_history_title">Attempt History</string>
+
+    <string name="label_operation_type">Op: %1$s</string>
+    <string name="label_mode">Mode: %1$s</string>
+    <string name="label_gate_decision">Gate: %1$s (Source: %2$s)</string>
+    <string name="label_audit_replays">Audit Replays (Evidence):</string>
+    <string name="btn_replay">Replay Record</string>
+    <string name="btn_audit_details">Audit Details</string>
+
+    <string name="replay_not_allowed_executed">Only executed trades can be replayed.</string>
+    <string name="replay_not_allowed_no_snapshot">No snapshot saved, cannot replay.</string>
+    <string name="replay_not_allowed_realtime">Real-time trade without PAPER mode: No snapshot saved.</string>
+
+    <!-- REAL Confirmation -->
+    <string name="confirm_real_title">CONFIRM REAL TRADE</string>
+    <string name="confirm_real_warning">WARNING: This will execute orders on your REAL account. Real losses may occur.</string>
+    <string name="confirm_real_input_hint">Type \"REAL\" to confirm</string>
+    <string name="confirm_real_btn">CONFIRM REAL EXECUTION</string>
+    <string name="confirm_cancel_btn">CANCEL</string>
+
+    <!-- Snapshot Details -->
+    <string name="detail_title">Attempt Detail (Audit)</string>
+    <string name="label_id">ID: %1$s</string>
+    <string name="label_replay_integrity">Replay Integrity:</string>
+    <string name="integrity_logic">Logic Determinism: %1$s</string>
+    <string name="integrity_snapshot">Snapshot Completeness: %1$s</string>
+    <string name="integrity_ok">Consistent ✓</string>
+    <string name="integrity_fail">Deviation ⚠</string>
+    <string name="integrity_full">Full 100%</string>
+    <string name="integrity_partial">Partial</string>
+
+    <string name="label_lineage">Lineage Chain:</string>
+    <string name="lineage_root">└── [Root]</string>
+
+    <string name="label_historical_snapshot">Historical Gate Snapshot:</string>
+    <string name="label_snapshot_id">Snapshot ID: %1$s</string>
+    <string name="label_snapshot_status">Status: %1$s</string>
+    <string name="status_frozen">Frozen (Read-only)</string>
+    <string name="status_active">Active</string>
+    <string name="label_evidence_source">Source: %1$s</string>
+    <string name="label_license_verify">License: %1$s</string>
+    <string name="label_risk_verify">Risk: %1$s</string>
+    <string name="label_human_verify">Human: %1$s</string>
+    <string name="label_core_decision">Decision: %1$s</string>
+    <string name="label_gate_total">Total Gate: %1$s</string>
+    <string name="label_final_outcome">Final Outcome: %1$s</string>
+    <string name="label_suggestion">Suggestion: %1$s</string>
+
+    <!-- Prefixes -->
+    <string name="prefix_user">[USER]</string>
+    <string name="prefix_system">[SYSTEM]</string>
+    <string name="prefix_replay">[REPLAY]</string>
+
+    <!-- Labels for cards -->
+    <string name="label_non_replayable">NON-REPLAYABLE</string>
+    <string name="label_replayable">REPLAYABLE</string>
+    <string name="label_deterministic">DETERMINISTIC</string>
+    <string name="label_non_deterministic">NON-DETERMINISTIC</string>
+
+    <!-- New UI Strings -->
+    <string name="nav_real">REAL</string>
+    <string name="nav_paper">PAPER</string>
+    <string name="nav_backtest">BACKTEST</string>
+    <string name="nav_profile">PROFILE</string>
+
+    <string name="label_select_strategy">Select Strategy</string>
+    <string name="label_select_pair">Select Pair</string>
+    <string name="label_period_15m">15m</string>
+    <string name="label_available_balance">Available Balance</string>
+    <string name="label_trade_amount">Trade Amount</string>
+    <string name="label_trading_mode_spot">Spot</string>
+    <string name="label_trading_mode_futures">Futures</string>
+    <string name="label_leverage">Leverage</string>
+
+    <string name="btn_open_long">Open Long Strategy</string>
+    <string name="btn_open_short">Open Short Strategy</string>
+    <string name="label_strategy_running">Running: %1$s %2$s</string>
+    <string name="btn_stop_strategy">Stop Strategy</string>
+    <string name="menu_stop_keep">Stop (Keep Position)</string>
+    <string name="menu_stop_close">Stop (Close Position)</string>
+
+    <string name="stat_total_trades">Total Trades</string>
+    <string name="stat_win_rate">Win Rate</string>
+    <string name="stat_pnl">Total PnL</string>
+    <string name="stat_drawdown">Max Drawdown</string>
+    <string name="stat_profit_factor">Profit Factor</string>
+    <string name="stat_apy">APY</string>
+    <string name="stat_max_win_streak">Max Win Streak</string>
+    <string name="stat_max_loss_streak">Max Loss Streak</string>
+    <string name="unit_times">times</string>
+
+    <string name="log_title">Trading Log</string>
+    <string name="log_header_time">Time</string>
+    <string name="log_header_side">Side</string>
+    <string name="log_header_price">Price</string>
+    <string name="log_header_pnl">PnL</string>
+    <string name="log_header_status">Status</string>
+    <string name="log_status_filled">Filled</string>
+    <string name="log_status_pending">Pending</string>
+
+    <string name="label_trial_countdown">Trial Ends in: %1$s</string>
+    <string name="search_hint">Search symbol (e.g. BTC)</string>
+    <string name="label_hot_assets">Hot Assets</string>
+    <string name="label_all_markets">All Markets</string>
+
+    <!-- UserFacingReason -->
+    <string name="reason_success_title">Executed Successfully</string>
+    <string name="reason_success_desc">Trading signal passed all security gates, executor instructions sent.</string>
+    <string name="reason_success_hint">Check your trading account for latest executions.</string>
+
+    <string name="reason_awaiting_title">Awaiting Human Confirmation</string>
+    <string name="reason_awaiting_desc">Strategy triggered high-risk alert or REAL mode confirmation required.</string>
+    <string name="reason_awaiting_hint">Click \"Confirm\" or \"Cancel\" to proceed.</string>
+
+    <string name="reason_hard_deny_title">Hard Security Block</string>
+    <string name="reason_hard_deny_desc">API verification failed or license expired. Real trading is locked.</string>
+    <string name="reason_hard_deny_hint">Please check API settings or renew license.</string>
+
+    <string name="reason_risk_deny_title">Risk Policy Block</string>
+    <string name="reason_risk_deny_desc">Trade hit risk redline (e.g. max position, price deviation).</string>
+    <string name="reason_risk_deny_hint">Adjust risk parameters or check account status.</string>
+
+    <string name="reason_replay_no_snapshot_title">Replay Not Possible</string>
+    <string name="reason_replay_no_snapshot_desc">Trade was executed in real-time without PAPER mode; no audit snapshot saved.</string>
+    <string name="reason_replay_no_snapshot_hint">Use PAPER mode to support full audit replays.</string>
+
+    <string name="reason_replay_ready_title">Replay Ready</string>
+    <string name="reason_replay_ready_desc">Original audit snapshot found. Entering 1:1 deterministic logic replay.</string>
+    <string name="reason_replay_ready_hint">Click Replay to verify the original logic decision.</string>
+
+    <string name="reason_env_restricted_title">Execution Environment Restricted</string>
+    <string name="reason_env_restricted_desc">Audit replay requires high-precision historical clock.</string>
+    <string name="reason_env_restricted_hint">Replay will automatically use isolated deterministic clock.</string>
+
+    <string name="reason_unknown_title">Unknown Execution Status</string>
+    <string name="reason_unknown_desc">Execution recorded but no specific reason mapping found.</string>
+    <string name="reason_unknown_hint">Check detailed technical logs for more info.</string>
+
+    <!-- GateAuditTranslator -->
+    <string name="gate_allow">Allow (ALLOW)</string>
+    <string name="gate_deny">Deny (DENY)</string>
+    <string name="gate_skip">Skip (SKIP)</string>
+    <string name="gate_pending">Pending (PENDING)</string>
+
+    <string name="source_realtime">Real-time (REALTIME)</string>
+    <string name="source_snapshot">Snapshot (SNAPSHOT)</string>
+
+    <string name="outcome_success">Success</string>
+    <string name="outcome_hard_block">Hard Block</string>
+    <string name="outcome_soft_block">Risk Block</string>
+    <string name="outcome_waiting">Waiting</string>
+    <string name="outcome_failed">Failed</string>
+    <string name="outcome_strategy_stopped">Strategy Stopped</string>
+
+    <string name="type_user">User Initiated</string>
+    <string name="type_replay">Audit Replay</string>
+    <string name="type_confirm">Post-Confirm Execution</string>
+    <string name="type_backtest">Strategy Backtest</string>
+
+    <string name="human_required">Awaiting Approval</string>
+    <string name="human_consumed">Approved</string>
+    <string name="human_skipped">Skipped (Auto)</string>
+
+    <!-- Profile Strings -->
+    <string name="title_profile">Profile</string>
+    <string name="label_equity_chart">Equity Chart</string>
+    <string name="label_one_week">1W</string>
+    <string name="label_one_month">1M</string>
+    <string name="label_three_months">3M</string>
+    <string name="label_six_months">6M</string>
+    <string name="label_system_config">System Configuration</string>
+    <string name="label_okx_config">OKX API Configuration</string>
+    <string name="label_okx_config_desc">Manage exchange API keys</string>
+    <string name="label_proxy_config">Proxy Configuration</string>
+    <string name="label_proxy_config_desc">Configure API access gateway</string>
+    <string name="btn_reset_data">Reset Application and Clear Data</string>
+    <string name="btn_auth_mgmt">Authorization Management</string>
+    <string name="msg_okx_saved">OKX configuration saved</string>
+    <string name="msg_proxy_saved">Proxy configuration effective</string>
+    <string name="msg_data_reset">Data has been reset</string>
+</resources>
