@@ -16,11 +16,6 @@ class BacktestTest {
         val repository = InMemoryTradeRepository()
         val engine = BacktestEngine(strategy, repository)
 
-        // Generate 40 klines.
-        // First 20 klines: price = 100
-        // Next 10 klines: price = 110 (Crosses above EMA)
-        // Next 10 klines: price = 90 (Crosses below EMA)
-
         val klines = mutableListOf<Kline>()
         var currentTime = 1000L
 
@@ -38,13 +33,51 @@ class BacktestTest {
         }
 
         val result = engine.runBacktest(klines)
-
         result.printStatistics()
 
         assertTrue("Should have at least one round-trip trade", result.totalTrades > 0)
         assertTrue("Trade log should be populated", result.trades.isNotEmpty())
+    }
 
-        // Verify no Double or LocalDateTime in the code (check via grep)
+    @Test
+    fun testBalanceSettlement() {
+        val strategy = TrendStrategyV1(period = 20)
+        val repository = InMemoryTradeRepository()
+        val initialBalance = BigDecimal("10000.00")
+        val engine = BacktestEngine(strategy, repository, initialBalance = initialBalance)
+
+        val klines = mutableListOf<Kline>()
+        var currentTime = 1000L
+
+        // Price 100 for 20 klines to stabilize EMA
+        for (i in 1..20) {
+            klines.add(createKline(currentTime, "100.0"))
+            currentTime += 60000
+        }
+        // Price 110 -> Cross above EMA
+        klines.add(createKline(currentTime, "110.0"))
+        currentTime += 60000
+
+        // Open LONG at 120
+        klines.add(createKline(currentTime, "120.0"))
+        currentTime += 60000
+
+        // Price 90 -> Cross below EMA
+        klines.add(createKline(currentTime, "90.0"))
+        currentTime += 60000
+
+        // Close at 80
+        klines.add(createKline(currentTime, "80.0"))
+
+        engine.runBacktest(klines)
+        val state = engine.getAccountState()
+
+        println("Final Balance: ${state.balance}")
+        // Initial 10000. Open at 120, close at 80.
+        // Price change = -40. ROI approx -33%.
+        // Balance should be around 6666.
+        assertTrue("Balance should decrease significantly due to loss", state.balance < initialBalance)
+        assertTrue("Balance should be roughly 6666", state.balance > BigDecimal("6000") && state.balance < BigDecimal("7000"))
     }
 
     private fun createKline(timestamp: Long, price: String): Kline {
