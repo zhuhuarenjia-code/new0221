@@ -20,7 +20,12 @@ import com.jqlh.lee.app.domain.license.LicenseStatus
 import com.jqlh.lee.app.domain.model.*
 import com.jqlh.lee.app.domain.strategy.StrategyDefinition
 import com.jqlh.lee.app.domain.strategy.StrategyFactory
+import com.jqlh.lee.app.core.engine.SimulationEngine
+import com.jqlh.lee.app.core.model.EquityPoint
+import com.jqlh.lee.app.core.model.Kline
+import com.jqlh.lee.app.core.strategy.TrendStrategyV1
 import com.jqlh.lee.app.runtime.EngineRuntimeController
+import java.math.BigDecimal
 import com.jqlh.lee.app.util.SystemUtils
 import com.jqlh.lee.app.ui.screens.trading.*
 import kotlinx.coroutines.Job
@@ -298,6 +303,44 @@ class StrategyViewModel(
     // --- Kline & Selection State (Must be defined first for derived flows) ---
     private val _klines = MutableStateFlow<KlineState>(KlineState.Loading)
     val klines = _klines.asStateFlow()
+
+    private val _simulationEquity = MutableStateFlow<List<EquityPoint>>(emptyList())
+    val simulationEquity = _simulationEquity.asStateFlow()
+
+    private var simulationEngine: SimulationEngine? = null
+    private var simulationJob: Job? = null
+
+    fun startSimulation() {
+        if (simulationEngine == null) {
+            simulationEngine = SimulationEngine(TrendStrategyV1(20))
+        }
+        simulationEngine?.reset()
+
+        simulationJob = viewModelScope.launch {
+            simulationEngine?.equityHistory?.collect {
+                _simulationEquity.value = it
+            }
+        }
+        Log.i(TAG, "[SIMULATION] Started")
+    }
+
+    fun stopSimulation() {
+        simulationJob?.cancel()
+        simulationEngine?.reset()
+        Log.i(TAG, "[SIMULATION] Stopped")
+    }
+
+    fun observeEquity(): StateFlow<List<EquityPoint>> = simulationEquity
+
+    private fun Candle.toKline(): Kline = Kline(
+        timestamp = openTime,
+        open = BigDecimal.valueOf(open),
+        high = BigDecimal.valueOf(high),
+        low = BigDecimal.valueOf(low),
+        close = BigDecimal.valueOf(close),
+        volume = BigDecimal.valueOf(volume),
+        isClosed = isFinal
+    )
 
     private val _selectedCandleOpenTime = MutableStateFlow<Long?>(null)
     val selectedCandleOpenTime = _selectedCandleOpenTime.asStateFlow()
@@ -636,6 +679,11 @@ class StrategyViewModel(
         klineJob = viewModelScope.launch {
             marketDataService.observeKlineBatches(pair, timeframe, timeProvider).collect { batch ->
                 val mergedCandles = buffer.apply(batch)
+
+                // Feed to simulation
+                batch.candles.forEach { candle ->
+                    simulationEngine?.onNewKline(candle.toKline())
+                }
 
                 // Auto-scroll logic moved to ViewModel (Phase 7.6)
                 val currentLastOpenTime = mergedCandles.lastOrNull()?.openTime ?: 0L
